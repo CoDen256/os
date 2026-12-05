@@ -17,6 +17,8 @@
     duf # Disk Usage/Free Utility
 
     vlc # video player
+    ffmpeg
+    openspec
     mediawriter # bootable media writer (Fedora Writer)
 
     # System monitoring and management

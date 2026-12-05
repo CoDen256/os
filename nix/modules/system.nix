@@ -21,6 +21,10 @@
                  "docker-28.5.2"
 
               ];
+
+
+
+         
   nix = {
     settings = {
       auto-optimise-store = true;
@@ -52,6 +56,7 @@
   };
 
   services = {
+    gvfs.enable = true;
     cron.enable = true;
     udisks2.enable = true; # automounting of the usb devices (helpful for zmk keyboard auto mount)
   };
@@ -74,10 +79,16 @@
   nssmdns4 = true;
 };
 
+xdg.mime = {
+  enable = true;
+  defaultApplications = {
+    "inode/directory" = [ "org.kde.dolphin.desktop" ];
+  };
+};
+
   ### SYSTEM PACKAGES ###
   programs = {
     # file manager
-    thunar.enable = true;
     xfconf.enable = true;
     xonsh.enable = true;
   };
@@ -87,6 +98,8 @@
     xmodmap # remaps fn keys
     xev # checks key presses on x server
     wev # checks key presses on wayland
+    gvfs # provides smb backend
+    kdePackages.dolphin
 
     udiskie # front-end for udisks2
 
