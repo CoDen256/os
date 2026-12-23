@@ -60,6 +60,7 @@
     cron.enable = true;
     udisks2.enable = true; # automounting of the usb devices (helpful for zmk keyboard auto mount)
   };
+  networking.firewall.allowedUDPPorts = [ 51820 ];
 
   environment.sessionVariables = rec {
     PATH = [
