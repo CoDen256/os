@@ -7,6 +7,16 @@
 }:
 
 {
+  # newest upstream claude-code, not whatever nixos-26.05 happens to ship
+  # bump with: just claude
+  nixpkgs.overlays = [
+    (self: super: {
+      # pkgs = super, otherwise pkgs.claude-code inside the file resolves back
+      # to this overlay's own output and recurses infinitely
+      claude-code = super.callPackage ../../custom/claude-code/default.nix { pkgs = super; };
+    })
+  ];
+
   environment.systemPackages = with pkgs; [
     git
     just

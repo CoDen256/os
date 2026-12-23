@@ -15,6 +15,8 @@
     localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
   };
 
+  nixpkgs.overlays = [ inputs.claude-desktop.overlays.default ];
+
   programs.appimage.enable = true;
   programs.appimage.binfmt = true;
 
@@ -25,6 +27,7 @@
     starship
 
     # General use
+    claude-desktop-fhs # fhs variant so mcp servers can launch
     obsidian
     telegram-desktop
     discord

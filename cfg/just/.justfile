@@ -29,6 +29,16 @@ reb update="":
   nh os switch ~/os/nix
 
 
+# bump claude-code to the newest upstream release (`just claude stable` for the promoted one)
+claude channel="latest":
+  #!/usr/bin/env bash
+  set -euo pipefail
+  B=https://downloads.claude.ai/claude-code-releases
+  V=$(curl -fsSL "$B/{{channel}}")
+  echo -e "\033[0;32mclaude-code -> $V\033[0m"
+  curl -fsSL "$B/$V/manifest.json" -o ~/os/nix/custom/claude-code/manifest.json
+
+
 dotest PROJECT TAG="latest":
     docker pull coden256/{{PROJECT}}:{{TAG}} || true
     docker run -it --entrypoint=/bin/bash coden256/{{PROJECT}}:{{TAG}} || docker run -it --entrypoint=/bin/sh coden256/{{PROJECT}}:{{TAG}}
